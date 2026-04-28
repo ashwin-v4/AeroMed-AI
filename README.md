@@ -78,7 +78,3 @@ It generates the final structured medical report using:
 - BitsAndBytes (4-bit quantization)
 - FAISS (Vector search for RAG)
 - Scikit-learn (scaler and preprocessing)
-
----
-
-## Folder Structure
