@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AeroMed - Patient Metadata</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Patient Metadata</h1>
+
+  <div class="card">
+
+    <div class="row">
+      <div class="col">
+        <label>Age</label>
+        <input id="age" type="number">
+      </div>
+      <div class="col">
+        <label>Gender</label>
+        <select id="gender">
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Height (cm)</label>
+        <input id="height" type="number">
+      </div>
+      <div class="col">
+        <label>Weight (kg)</label>
+        <input id="weight" type="number">
+      </div>
+    </div>
+
+    <h3>Blood Pressure 1</h3>
+    <div class="row">
+      <input id="bp_sys" placeholder="Systolic">
+      <input id="bp_dia" placeholder="Diastolic">
+    </div>
+
+    <h3>Blood Pressure 2 (Optional)</h3>
+    <div class="row">
+      <input id="bp2_sys" placeholder="Systolic">
+      <input id="bp2_dia" placeholder="Diastolic">
+    </div>
+
+  </div>
+
+</div>
+
+<button class="floating-btn" onclick="goNext()">Continue →</button>
+
+<script type="module">
+import { saveMetadata } from "./app.js";
+
+window.goNext = () => {
+  const data = {
+    age: age.value,
+    gender: gender.value,
+    height: height.value,
+    weight: weight.value,
+    bp_sys: bp_sys.value,
+    bp_dia: bp_dia.value,
+    bp2_sys: bp2_sys.value,
+    bp2_dia: bp2_dia.value
+  };
+
+  saveMetadata(data);
+  window.location.href = "llm.html";
+};
+</script>
+
+</body>
+</html>

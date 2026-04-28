@@ -1,0 +1,8 @@
+{
+    "num_numeric_features": 7,
+    "disease_vocab_size": 12747,
+    "gender_vocab_size": 2,
+    "drug_vocab_size": 441,
+    "emb_dim": 32,
+    "hidden_dim": 256
+}

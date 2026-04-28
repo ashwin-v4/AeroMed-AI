@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AeroMed - AI Pipeline</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top-bar">
+    <h2>Clinical AI Pipeline</h2>
+    <button onclick="goBack()">Change Metadata</button>
+  </div>
+
+  <div class="card">
+
+    <label>Disease</label>
+    <input id="disease">
+
+    <label>Description</label>
+    <textarea id="desc"></textarea>
+
+    <label>Drugs Taken (comma separated)</label>
+    <input id="drugs">
+
+    <label>RSIDs (comma separated)</label>
+    <input id="rsids">
+
+    <button onclick="runPipeline()">Run Analysis</button>
+
+  </div>
+
+  <div class="card">
+    <h3>Output</h3>
+    <div id="output" class="output"></div>
+  </div>
+
+</div>
+
+<script>
+const API = "http://localhost:8000";
+
+function goBack() {
+  window.location.href = "index.html";
+}
+
+async function runPipeline() {
+  const payload = {
+    disease: disease.value,
+    description: desc.value,
+    drugs_taken: drugs.value.split(",").map(x => x.trim()).filter(Boolean),
+    rsids: rsids.value.split(",").map(x => x.trim()).filter(Boolean)
+  };
+
+  document.getElementById("output").innerText = "Running pipeline...";
+
+  const res = await fetch(`${API}/predict/pipeline`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(payload)
+  });
+
+  const data = await res.json();
+
+  document.getElementById("output").innerText =
+    JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>

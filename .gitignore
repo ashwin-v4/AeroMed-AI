@@ -1,1 +1,11 @@
 aeromed
+
+backend/__pycache__
+
+models/drug_master.csv
+
+models/pairwise_data.npz
+
+models/base_biomistral
+
+models/adapter_llm

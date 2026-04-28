@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+pydantic
+numpy
+pandas
+scikit-learn
+torch
+transformers
+peft
+bitsandbytes
+accelerate
+sentence-transformers
+faiss-cpu
+requests
+torch-geometric
+rapidfuzz
+joblib
